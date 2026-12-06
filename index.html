@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Үшбұрыштардың таласы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful school comic, warm and clear, for 7th graders and their teacher
+   IDEA: a squared exercise book that turns into a flip comic, three triangle heroes argue
+   PICTURE: the flipbook itself, drawn triangle characters with faces, arms and legs
+   COLOUR and TYPE: ink blue #1d4ed8 dominant, chalk yellow #facc15 accent, hero colours blue/orange/green; Rubik + Nunito (Kazakh Cyrillic)
+   LAYOUT: book centred with page controls; lesson methodology below as a calm document */
+:root{color-scheme:light dark;--bg:light-dark(#e8eefb,#0f1424);--ink:light-dark(#18213a,#e6eaf5);--mute:light-dark(#55607a,#9aa4bd);--card:light-dark(#fff,#182036);--line:light-dark(#d5dcec,#2a3452);--blue:light-dark(#1d4ed8,#7aa2ff);--yel:#facc15}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.top{padding:18px max(4vw,14px) 6px;text-align:center}
+.top h1{font-size:clamp(22px,3vw,30px);color:var(--blue)}
+.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.stage{width:min(100% - 24px,520px,(100dvh - 140px)*300/430);min-width:290px;margin:10px auto 0}
+.book{position:relative;aspect-ratio:300/430;perspective:2000px;container-type:inline-size;touch-action:pan-y;filter:drop-shadow(0 18px 28px #0b1a4a40)}
+.page{position:absolute;inset:0;overflow:hidden;border-radius:3px 12px 12px 3px;background:#fdfbf3;color:#141b2e;transform-origin:left center;transition:transform .85s cubic-bezier(.35,.75,.3,1),visibility 0s 0s;backface-visibility:hidden;font-size:3.55cqw;line-height:1.22;font-weight:700}
+.page.turned{transform:rotateY(-178deg);visibility:hidden;transition:transform .85s cubic-bezier(.35,.75,.3,1),visibility 0s .85s}
+.page::after{content:"";position:absolute;inset:0 auto 0 0;width:5cqw;background:linear-gradient(90deg,#0003,#0000);pointer-events:none}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute}
+.bub{position:absolute;background:#fff;border:.6cqw solid #141b2e;border-radius:7cqw;padding:2.2cqw 3.6cqw;text-align:center;z-index:2}
+.bub::after{content:"";position:absolute;left:var(--tx,30%);bottom:-2.4cqw;width:4cqw;height:4cqw;background:inherit;border:solid #141b2e;border-width:0 .6cqw .6cqw 0;transform:rotate(45deg) skew(14deg,14deg)}
+.bub.up::after{bottom:auto;top:-2.4cqw;transform:rotate(225deg) skew(14deg,14deg)}
+.bub.side::after{bottom:auto;top:40%;left:auto;right:-2.4cqw;transform:rotate(-45deg) skew(14deg,14deg)}
+.bub b{color:var(--c,#1d4ed8)}
+.shout{background:#fff7c2;font-family:Rubik;font-weight:800;font-size:3.2cqw;padding:2cqw 2.6cqw}
+.cap{position:absolute;background:#facc15;border:.6cqw solid #141b2e;padding:1.8cqw 3cqw;border-radius:1.2cqw;font-style:italic;z-index:2}
+.tag{position:absolute;left:4%;top:3%;right:4%;font:800 3.6cqw/1.1 Rubik;color:#fff;background:var(--c);padding:1.8cqw 3cqw;border-radius:2cqw;border:.6cqw solid #141b2e;text-align:center}
+.card{position:absolute;background:#fff;border:.6cqw solid #141b2e;border-radius:3cqw;padding:2.2cqw 2.6cqw;font-size:3.2cqw;z-index:2}
+.card h4{margin:0 0 1cqw;font:800 3.4cqw/1.1 Rubik;color:var(--c)}
+.card svg{display:block;width:74%;height:auto;margin:0 auto .6cqw}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{padding-left:4.4cqw;position:relative;margin:.6cqw 0}
+.ck li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:900}
+.fact{position:absolute;left:4%;right:4%;bottom:3%;background:#e0ecff;border:.6cqw dashed #1d4ed8;border-radius:2.4cqw;padding:2cqw 3cqw;font-size:3.25cqw;z-index:2}
+.fact b{color:#1d4ed8}
+.pbtn{font:800 3.6cqw Rubik;border:.6cqw solid #141b2e;background:#facc15;color:#141b2e;border-radius:99px;padding:2cqw 5cqw;cursor:pointer;box-shadow:0 1cqw 0 #141b2e}
+.pbtn:active{transform:translateY(.6cqw);box-shadow:0 .4cqw 0 #141b2e}
+.pn{position:absolute;bottom:1.2%;right:3%;font:700 2.8cqw Rubik;color:#64708a;z-index:3}
+.dark .pn{color:#ffffff99}
+/* video */
+.video{position:absolute;left:5%;right:5%;display:block;aspect-ratio:16/9;border-radius:2.4cqw;overflow:hidden;border:.6cqw solid #141b2e;background:radial-gradient(circle at 70% 30%,#3b4b8a,#0e1328 70%);color:#fff;text-decoration:none;z-index:2}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vt{position:absolute;left:3cqw;top:2.4cqw;right:3cqw;display:flex;gap:2cqw;align-items:center;font-size:3cqw}
+.av{flex:none;width:7cqw;height:7cqw;border-radius:50%;background:#facc15;display:grid;place-items:center}
+.vt small{display:block;color:#c7d0ea;font-size:2.5cqw}
+.vbig{position:absolute;left:3cqw;bottom:2.6cqw;font:900 5.2cqw/1 Rubik;color:#fff;text-transform:uppercase}
+.vbig em{font-style:normal;color:#facc15}
+.play{position:absolute;left:50%;top:52%;width:15cqw;height:10.5cqw;margin:-5.25cqw 0 0 -7.5cqw;background:#ff0033;border-radius:3cqw;box-shadow:0 1cqw 3cqw #0008;transition:transform .2s}
+.play::after{content:"";position:absolute;left:43%;top:30%;border:solid transparent;border-width:2.2cqw 0 2.2cqw 3.6cqw;border-left-color:#fff}
+.video:hover .play{transform:scale(1.08)}
+.vhint{position:absolute;right:3cqw;bottom:2.6cqw;font-size:2.5cqw;color:#c7d0ea;text-align:right;width:28cqw}
+/* quiz */
+.qz{position:absolute;left:4%;right:4%;top:14%;display:grid;gap:2.2cqw;z-index:2}
+.q{background:#fff;border:.6cqw solid #141b2e;border-radius:2.4cqw;padding:1.8cqw 2.4cqw}
+.q p{margin:0 0 1.2cqw}
+.q .opts{display:flex;flex-wrap:wrap;gap:1.4cqw}
+.q button{font:800 2.9cqw Nunito;border:.45cqw solid #141b2e;background:#f1f5ff;color:#141b2e;border-radius:99px;padding:1.2cqw 2.4cqw;cursor:pointer;min-height:7cqw}
+.q button.ok{background:#86efac}.q button.no{background:#fca5a5}
+.q .fb{display:block;font-size:2.8cqw;color:#475069;margin-top:1cqw;min-height:1.2em}
+.score{position:absolute;right:4%;top:4.6%;font:800 3.4cqw Rubik;background:#facc15;border:.6cqw solid #141b2e;border-radius:99px;padding:1cqw 3cqw;z-index:3}
+/* blackboard */
+.chalk{color:#f8fafc;font-family:Rubik}
+.cl{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;left:4%;right:4%;top:27%;z-index:2}
+.cl div{border:.45cqw dashed #ffffff90;border-radius:2cqw;padding:2cqw}
+.cl h4{margin:0 0 1cqw;font:800 3.2cqw Rubik;color:#facc15}
+.cl ul{list-style:none;margin:0;padding:0;font:600 3cqw/1.2 Nunito}
+.cl li{display:flex;align-items:center;gap:1.6cqw;margin:1.2cqw 0}
+.cl svg{flex:none;width:7cqw;height:5.6cqw}
+/* controls */
+.ctr{display:flex;align-items:center;gap:12px;margin:16px auto 0;width:min(100% - 24px,520px)}
+.ctr button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ctr button:disabled{opacity:.3;cursor:default}
+.ctr button:focus-visible,.pbtn:focus-visible,.q button:focus-visible,.video:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:10%;background:var(--blue);border-radius:9px;transition:width .4s}
+.cnt{font:700 15px Rubik;min-width:52px;text-align:center;white-space:nowrap}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:8px 0 0}
+/* methodology */
+.doc{max-width:900px;margin:44px auto 0;padding:clamp(26px,4vw,48px) max(5vw,16px) 60px;background:var(--card);border-top:6px solid var(--blue)}
+.doc h2{font-size:clamp(26px,4vw,38px);color:var(--blue)}
+.doc h3{font-size:21px;margin:34px 0 10px}
+.doc p,.doc li{max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;color:var(--mute);font-size:15px}
+.meta b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-family:Rubik;font-weight:700;font-size:14px;color:var(--mute)}
+td:nth-child(2){white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:42px;margin:14px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--yel);color:#141b2e;font:800 15px/28px Rubik;text-align:center}
+.prompt{position:relative;background:light-dark(#f3f6fd,#11182b);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:14.5px}
+.prompt button{float:right;margin:0 0 6px 10px;font:700 13px Nunito;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:34px;cursor:pointer}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.page,.page.turned{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><h1>Үшбұрыштардың таласы</h1><p>Электрондық комикс-кітап · Геометрия, 7-сынып</p></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#a9c6ea" stroke-width=".6"/></pattern>
+ <pattern id="tris" width="60" height="52" patternUnits="userSpaceOnUse"><path d="M10 40 L22 18 L34 40Z M40 14 L52 14 L40 30Z" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.5"/></pattern>
+ <radialGradient id="glow"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient>
+ <path id="spark" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#facc15"/>
+ <g id="paper"><rect width="300" height="430" fill="#fdfbf3"/><rect width="300" height="430" fill="url(#grid)"/><path d="M22 0V430" stroke="#f28b8b" stroke-width="1.2"/></g>
+ <g id="rays"><rect width="300" height="430" fill="#f97316"/><g fill="#facc15" opacity=".55"><path d="M150 230 L40 0 L110 0Z"/><path d="M150 230 L190 0 L260 0Z"/><path d="M150 230 L300 60 L300 150Z"/><path d="M150 230 L300 300 L300 400Z"/><path d="M150 230 L0 90 L0 180Z"/><path d="M150 230 L0 330 L0 430Z"/><path d="M150 230 L120 430 L200 430Z"/></g></g>
+ <g id="board"><rect width="300" height="430" fill="#21483a"/><rect x="0" y="0" width="300" height="430" fill="url(#tris)"/><rect x="6" y="6" width="288" height="418" fill="none" stroke="#a16207" stroke-width="8" rx="4"/></g>
+</defs></svg>
+
+<main class="stage">
+<div class="book" id="book">
+
+<!-- 1 COVER -->
+<section class="page dark" aria-label="Мұқаба">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><rect width="300" height="430" fill="#1d3fa8"/><rect width="300" height="430" fill="url(#tris)"/>
+  <circle cx="150" cy="275" r="150" fill="url(#glow)" opacity=".55"/>
+  <path d="M112 290 L128 280 L120 276 L138 262" fill="none" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M188 290 L172 280 L180 276 L162 262" fill="none" stroke="#facc15" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#spark" x="40" y="170"/><use href="#spark" x="262" y="160"/><use href="#spark" x="150" y="160" transform="scale(1)"/>
+  <ellipse cx="150" cy="352" rx="140" ry="14" fill="#0b1f63" opacity=".6"/>
+  <g data-c="eq 96 175 .9 angry d hip hip"></g>
+  <g data-c="iso 8 222 .9 angry r point hip"></g>
+  <g data-c="rt 186 226 .9 angry l hip point"></g>
+ </svg>
+ <div class="ov" style="top:5%;left:0;right:0;text-align:center;color:#fff">
+  <div style="font:800 3.4cqw Rubik;letter-spacing:.02em;color:#bfd3ff">Геометриялық комикс</div>
+  <div style="font:900 9.6cqw/1 Rubik;color:#facc15;margin-top:1.5cqw;text-shadow:0 1cqw 0 #0b1f63">Үшбұрыштардың<br>таласы</div>
+  <div style="font:700 4cqw Nunito;margin-top:2.4cqw">Түрлері мен қасиеттері</div>
+ </div>
+ <div class="ov" style="bottom:5%;left:0;right:0;text-align:center"><button class="pbtn" data-go="1">Оқуды бастау →</button></div>
+</section>
+
+<!-- 2 CITY -->
+<section class="page" aria-label="2-бет">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><rect width="300" height="430" fill="url(#sky)"/>
+  <circle cx="262" cy="118" r="18" fill="#fde047"/>
+  <g stroke="#141b2e" stroke-width="2" stroke-linejoin="round">
+   <rect x="8" y="190" width="56" height="150" fill="#c7d2fe"/><path d="M4 190 L36 135 L68 190Z" fill="#3b82f6"/>
+   <rect x="80" y="230" width="60" height="110" fill="#fed7aa"/><path d="M76 230 L110 160 L144 230Z" fill="#fb923c"/>
+   <rect x="160" y="210" width="58" height="130" fill="#bbf7d0"/><path d="M160 210 L160 160 L222 210Z" fill="#22c55e"/>
+   <rect x="232" y="180" width="62" height="160" fill="#e9d5ff"/><path d="M228 180 L263 128 L298 180Z" fill="#a855f7"/>
+  </g>
+  <g fill="#fff" stroke="#141b2e" stroke-width="1.5"><rect x="20" y="210" width="12" height="14"/><rect x="40" y="210" width="12" height="14"/><rect x="98" y="250" width="12" height="14"/><rect x="176" y="230" width="12" height="14"/><rect x="248" y="200" width="12" height="14"/><rect x="268" y="200" width="12" height="14"/></g>
+  <rect y="330" width="300" height="100" fill="#86d16f"/><path d="M0 352 H300" stroke="#5aa64a" stroke-width="2"/>
+  <g data-c="eq 18 232 .8 proud r hip up"></g>
+  <g data-c="iso 108 232 .8 surprised l hip down"></g>
+  <g data-c="rt 196 236 .8 neutral l hip wave"></g>
+ </svg>
+ <div class="cap" style="left:4%;right:4%;top:3%">Геометрия қаласының орталық алаңы. Бір күні мұнда үш үшбұрыш кездесіп қалды...</div>
+ <div class="bub" style="left:3%;top:19%;width:47%;--tx:28%">Бүгін анықтаймыз: үшбұрыштардың ең кереметі — <b>мен</b>!</div>
+ <div class="bub" style="right:3%;top:19%;width:44%;--tx:62%">Таласпаңдар! Менсіз бірде-бір үй салынбайды.</div>
+ <div class="bub" style="left:30%;top:37.5%;width:40%;--tx:48%">Сен бе? Неге сонша сенімдісің?</div>
+ <div class="cap" style="left:22%;right:22%;bottom:3%;text-align:center">Осылай үлкен талас басталды!</div>
+ <span class="pn">2</span>
+</section>
+
+<!-- 3 EQUILATERAL -->
+<section class="page" aria-label="3-бет" style="--c:#1d4ed8">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#paper"/><g data-c="eq 0 214 1 proud r hip point"></g></svg>
+ <div class="tag">1-талапкер: ТЕҢ ҚАБЫРҒАЛЫ ҮШБҰРЫШ</div>
+ <div class="bub" style="left:4%;right:4%;top:12.5%;--tx:18%">Менің <b>үш қабырғам да тең</b>: a = b = c. Үш бұрышым да бірдей. Мен — ең үйлесімді үшбұрышпын!</div>
+ <div class="card" style="right:4%;top:32%;width:55%">
+  <svg viewBox="0 0 120 108" aria-label="Тең қабырғалы үшбұрыштың сызбасы"><g stroke-dasharray="3 3" stroke="#94a3b8" stroke-width="1.2"><path d="M60 8V90M12 90L84 49M108 90L36 49"/></g><path d="M60 8 L12 90 L108 90Z" fill="#dbeafe" fill-opacity=".5" stroke="#1d4ed8" stroke-width="2.6" stroke-linejoin="round"/><g stroke="#1d4ed8" stroke-width="2.2"><path d="M31.7 46.5L40.3 51.5M88.3 46.5L79.7 51.5M60 85V95"/></g><g font-family="Rubik" font-weight="700" font-size="8.5" fill="#141b2e" text-anchor="middle"><text x="60" y="30">60°</text><text x="27" y="85">60°</text><text x="93" y="85">60°</text><text x="27" y="44" fill="#1d4ed8">a</text><text x="94" y="44" fill="#1d4ed8">a</text><text x="60" y="104" fill="#1d4ed8">a</text></g></svg>
+  <ul class="ck"><li>Үш қабырғасы тең</li><li>Әр бұрышы — 60°</li><li>3 симметрия осі бар</li><li>Периметрі: P = 3a</li></ul>
+ </div>
+ <div class="fact"><b>Білесің бе?</b> Тең қабырғалы үшбұрышта кез келген төбеден түсірілген биіктік әрі медиана, әрі биссектриса болады.</div>
+ <span class="pn">3</span>
+</section>
+
+<!-- 4 ISOSCELES -->
+<section class="page" aria-label="4-бет" style="--c:#c2410c">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#paper"/><g data-c="iso 178 214 1 proud l point hip"></g></svg>
+ <div class="tag">2-талапкер: ТЕҢ БҮЙІРЛІ ҮШБҰРЫШ</div>
+ <div class="bub" style="left:4%;right:4%;top:12.5%;--tx:76%">Менің <b>екі бүйір қабырғам тең</b>, ал үшіншісі — <b>табаным</b>. Табанымдағы бұрыштар да өзара тең!</div>
+ <div class="card" style="left:4%;top:32%;width:55%">
+  <svg viewBox="0 0 120 108" aria-label="Тең бүйірлі үшбұрыштың сызбасы"><path d="M60 6V92" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M60 86h6v6" fill="none" stroke="#94a3b8" stroke-width="1.2"/><path d="M60 6 L22 92 L98 92Z" fill="#ffedd5" fill-opacity=".6" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round"/><g stroke="#c2410c" stroke-width="2.2"><path d="M36.9 47.2L45.1 50.8M83.1 47.2L74.9 50.8"/></g><g fill="none" stroke="#141b2e" stroke-width="1.4"><path d="M32 92A10 10 0 0 0 26 82.9"/><path d="M88 92A10 10 0 0 1 94 82.9"/></g><g font-family="Rubik" font-weight="700" font-size="8.5" fill="#141b2e" text-anchor="middle"><text x="36" y="88">α</text><text x="84" y="88">α</text><text x="66" y="62" font-size="7.5" fill="#64748b">h</text><text x="60" y="104" fill="#c2410c">табан</text><text x="22" y="46" fill="#c2410c" font-size="7.5">бүйір</text><text x="99" y="46" fill="#c2410c" font-size="7.5">бүйір</text></g></svg>
+  <ul class="ck"><li>Екі бүйір қабырғасы тең</li><li>Табанындағы бұрыштары тең</li><li>Табанға түскен биіктік — әрі медиана, әрі биссектриса</li><li>1 симметрия осі бар</li></ul>
+ </div>
+ <div class="fact"><b>Таңғаларлық дерек:</b> тең қабырғалы үшбұрыш — тең бүйірлі үшбұрыштың дербес түрі, өйткені оның кез келген екі қабырғасы тең!</div>
+ <span class="pn">4</span>
+</section>
+
+<!-- 5 RIGHT -->
+<section class="page" aria-label="5-бет" style="--c:#15803d">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#paper"/><g data-c="rt 4 214 1 proud r hip point"></g></svg>
+ <div class="tag">3-талапкер: ТІКБҰРЫШТЫ ҮШБҰРЫШ</div>
+ <div class="bub" style="left:4%;right:4%;top:12.5%;--tx:16%">Менің <b>бір бұрышым тура 90°</b>! Құрылысшылар, сәулетшілер, навигаторлар маған сүйенеді.</div>
+ <div class="card" style="right:4%;top:32%;width:55%">
+  <svg viewBox="0 0 120 108" aria-label="Тікбұрышты үшбұрыштың сызбасы"><path d="M14 10 L14 92 L106 92Z" fill="#dcfce7" fill-opacity=".6" stroke="#15803d" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 10 L106 92" stroke="#dc2626" stroke-width="3"/><rect x="14" y="81" width="11" height="11" fill="none" stroke="#141b2e" stroke-width="1.4"/><g font-family="Rubik" font-weight="700" font-size="8.5" text-anchor="middle"><text x="7" y="54" fill="#15803d">a</text><text x="60" y="104" fill="#15803d">b</text><text x="68" y="44" fill="#dc2626">c</text><text x="20" y="32" fill="#141b2e">β</text><text x="86" y="88" fill="#141b2e">α</text><text x="34" y="78" font-size="7" fill="#141b2e">90°</text></g></svg>
+  <ul class="ck"><li>Бір бұрышы — 90°</li><li>a, b — катеттер, c — гипотенуза</li><li>α + β = 90°</li><li>Пифагор теоремасы: c² = a² + b²</li></ul>
+ </div>
+ <div class="fact"><b>Мысал:</b> катеттері 3 және 4 болса, гипотенузасы 5: 3² + 4² = 9 + 16 = 25 = 5². (Пифагор теоремасын 8-сыныпта толық өтесің.)</div>
+ <span class="pn">5</span>
+</section>
+
+<!-- 6 ARGUMENT -->
+<section class="page" aria-label="6-бет">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#rays"/>
+  <g data-c="eq 6 130 .72 angry r up hip"></g><g data-c="iso 108 120 .72 angry d up up"></g><g data-c="rt 208 134 .72 angry l hip up"></g>
+  <rect y="372" width="300" height="58" fill="#7c2d12" opacity=".35"/>
+  <g data-c="pr 96 280 1.05 surprised d up up"></g>
+ </svg>
+ <div class="bub shout" style="left:2%;top:3%;width:37%;--tx:30%">Мен ең симметриялымын!</div>
+ <div class="bub shout" style="left:37%;top:12%;width:30%;--tx:44%">Ал мен жиі кездесемін!</div>
+ <div class="bub shout" style="right:3%;top:3%;width:32%;--tx:56%">Менде Пифагор бар!</div>
+ <div class="cap" style="right:3%;top:60%;width:34%">Сол кезде алаңға Транспортир ата келді...</div>
+ <div class="bub shout side" style="left:3%;top:72%;width:33%">ТОҚТАҢДАР! Келіңдер, өлшеп көрейік!</div>
+ <span class="pn" style="color:#fff">6</span>
+</section>
+
+<!-- 7 BLACKBOARD -->
+<section class="page dark" aria-label="7-бет">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#board"/><g data-c="pr 200 318 .78 happy l point hip"></g></svg>
+ <div class="ov chalk" style="left:4%;right:4%;top:4.5%;text-align:center;font:800 5.2cqw Rubik;color:#facc15">Транспортир атаның сабағы</div>
+ <div class="ov chalk" style="left:8%;right:8%;top:12%;text-align:center;border:.5cqw solid #fff;border-radius:2cqw;padding:1.6cqw;font:700 3.6cqw/1.3 Rubik">Кез келген үшбұрыштың бұрыштарының қосындысы:<br><span style="font-size:5cqw;color:#facc15">∠A + ∠B + ∠C = 180°</span></div>
+ <div class="cl chalk">
+  <div><h4>Қабырғалары бойынша</h4><ul>
+   <li><svg viewBox="0 0 40 32"><path d="M6 28 L34 28 L14 5Z" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Әр түрлі қабырғалы</li>
+   <li><svg viewBox="0 0 40 32"><path d="M8 28 L32 28 L20 3Z" fill="none" stroke="#fb923c" stroke-width="2.4"/></svg>Тең бүйірлі</li>
+   <li><svg viewBox="0 0 40 32"><path d="M6 29 L34 29 L20 5Z" fill="none" stroke="#60a5fa" stroke-width="2.4"/></svg>Тең қабырғалы</li></ul></div>
+  <div><h4>Бұрыштары бойынша</h4><ul>
+   <li><svg viewBox="0 0 40 32"><path d="M6 28 L34 28 L24 5Z" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Сүйірбұрышты</li>
+   <li><svg viewBox="0 0 40 32"><path d="M8 28 L34 28 L8 6Z" fill="none" stroke="#4ade80" stroke-width="2.4"/></svg>Тікбұрышты</li>
+   <li><svg viewBox="0 0 40 32"><path d="M2 28 L38 28 L10 15Z" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Доғалбұрышты</li></ul></div>
+ </div>
+ <div class="bub up" style="left:4%;top:59%;width:58%;--tx:78%;font-size:3.3cqw">Әрқайсыңның өз орның бар. Кейде екі түр бір үшбұрышта кездеседі: <b>тең бүйірлі тікбұрышты</b> үшбұрыштың бұрыштары — 45°, 45°, 90°!</div>
+ <span class="pn">7</span>
+</section>
+
+<!-- 8 VIDEO -->
+<section class="page" aria-label="8-бет">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#paper"/>
+  <g data-c="eq 4 330 .62 happy r hip wave"></g><g data-c="iso 112 326 .62 happy d hip hip"></g><g data-c="rt 214 332 .62 happy l wave hip"></g></svg>
+ <div class="tag" style="--c:#dc2626">ВИДЕОСАБАҚ: ҮШБҰРЫШТЫҢ ТҮРЛЕРІ</div>
+ <a class="video" style="top:12.5%" data-video href="https://www.youtube.com/results?search_query=%D2%AF%D1%88%D0%B1%D2%B1%D1%80%D1%8B%D1%88%D1%82%D1%8B%D2%A3+%D1%82%D2%AF%D1%80%D0%BB%D0%B5%D1%80%D1%96+%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+7+%D1%81%D1%8B%D0%BD%D1%8B%D0%BF" target="_blank" rel="noopener">
+  <span class="vt"><span class="av"><svg viewBox="0 0 20 18" width="60%"><path d="M10 2 L2 16 L18 16Z" fill="#1d3fa8"/></svg></span><span><b>Үшбұрыштың түрлері</b><small>YouTube · видеосабақ</small></span></span>
+  <span class="play"></span>
+  <span class="vbig">Үшбұрыш<br><em>түрлері</em></span>
+  <span class="vhint">Басыңыз — видео қосылады</span>
+ </a>
+ <div class="card" style="left:5%;right:5%;top:48%;--c:#dc2626"><h4>Видеодан кейін жауап бер:</h4>
+  <ol style="margin:0;padding-left:5cqw"><li>Үшбұрыштар қабырғалары бойынша қалай жіктеледі?</li><li>Бұрыштары бойынша ше?</li><li>Айналаңнан әр түрге бір мысал тап: үйдің шатыры, жол белгісі, сызғыш-үшбұрыш...</li></ol></div>
+ <span class="pn">8</span>
+</section>
+
+<!-- 9 QUIZ -->
+<section class="page" aria-label="9-бет — квиз">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><use href="#paper"/></svg>
+ <div class="ov" style="left:4%;top:4%;font:900 6cqw Rubik;color:#1d4ed8">Кім екенімді тап!</div>
+ <div class="score" id="score">0 / 4</div>
+ <div class="qz" id="quiz"></div>
+ <span class="pn">9</span>
+</section>
+
+<!-- 10 END -->
+<section class="page" aria-label="10-бет">
+ <svg class="scene" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice"><rect width="300" height="430" fill="#dbeafe"/><circle cx="150" cy="200" r="170" fill="url(#glow)"/>
+  <use href="#spark" x="30" y="120"/><use href="#spark" x="272" y="110"/><use href="#spark" x="150" y="96"/>
+  <rect y="300" width="300" height="130" fill="#86d16f"/>
+  <g data-c="eq 0 172 .7 happy r up up"></g><g data-c="iso 80 150 .62 happy r up up"></g><g data-c="pr 150 178 .6 happy l wave wave"></g><g data-c="rt 214 178 .7 happy l up up"></g></svg>
+ <div class="bub" style="left:3%;top:4%;width:46%;--tx:24%">Әрқайсымыздың өз қасиетіміз бар!</div>
+ <div class="bub" style="right:3%;top:4%;width:46%;--tx:66%">Бірақ бәрімізде бұрыштар қосындысы — 180°!</div>
+ <div class="card" style="left:4%;right:4%;top:62%;background:#fef9c3;font-size:3.15cqw">
+  <h4 style="--c:#141b2e">Қорытынды</h4>
+  <ul class="ck"><li><b style="color:#1d4ed8">Тең қабырғалы:</b> 3 қабырғасы тең, бұрыштары 60°</li><li><b style="color:#c2410c">Тең бүйірлі:</b> 2 қабырғасы тең, табандағы бұрыштары тең</li><li><b style="color:#15803d">Тікбұрышты:</b> бір бұрышы 90°, c² = a² + b²</li></ul>
+  <div style="text-align:center;margin-top:2cqw"><button class="pbtn" data-go="0">Басынан оқу ↺</button></div>
+ </div>
+ <span class="pn">10</span>
+</section>
+
+</div>
+</main>
+
+<nav class="ctr" aria-label="Беттер">
+ <button id="prev" aria-label="Алдыңғы бет">←</button>
+ <div class="bar"><i id="prog"></i></div>
+ <span class="cnt" id="cnt">1 / 10</span>
+ <button id="next" aria-label="Келесі бет">→</button>
+</nav>
+<p class="hint">Бетті аудару: көрсеткілер, пернетақтадағы ← → немесе саусақпен сырғыту</p>
+
+<article class="doc">
+ <h2>Комиксті сабақта қолдану әдістемесі</h2>
+ <div class="meta"><span>Пән: <b>Геометрия</b></span><span>Сынып: <b>7</b></span><span>Ұзақтығы: <b>45 минут</b></span><span>Сабақ түрі: <b>жаңа білім беру</b></span></div>
+ <p><b>Тақырып:</b> Үшбұрыштың түрлері мен қасиеттері. <b>Оқу мақсаты:</b> оқушылар үшбұрыштарды қабырғалары және бұрыштары бойынша жіктейді, тең қабырғалы, тең бүйірлі және тікбұрышты үшбұрыштың қасиеттерін атап, сызбада көрсетеді.</p>
+
+ <h3>Сабақ барысы</h3>
+ <table class="stack"><thead><tr><th>Кезең</th><th>Уақыт</th><th>Мұғалім</th><th>Оқушы</th><th>Комикс</th></tr></thead><tbody>
+  <tr><td>Ұйымдастыру</td><td>2 мин</td><td>Сәлемдесу, сабақ мақсатын жариялау.</td><td>Сабаққа дайындалады.</td><td></td></tr>
+  <tr><td>Қызығушылықты ояту</td><td>5 мин</td><td>Мұқабаны экранға шығарып: «Бұл таласта кім жеңеді деп ойлайсыңдар?» деп сұрайды.</td><td>Болжам айтады, дәлелдейді.</td><td>1–2 бет</td></tr>
+  <tr><td>Рөлге бөліп оқу</td><td>10 мин</td><td>4 оқушыға рөл береді: үш үшбұрыш пен Транспортир ата. Әр беттен соң сызбаны тақтаға салдырады.</td><td>Рөлде оқиды, қасиеттерді дәптерге кластер етіп жазады.</td><td>3–7 бет</td></tr>
+  <tr><td>Видеосабақ</td><td>5 мин</td><td>Видеоны қосып, 8-беттегі сұрақтарға назар аудартады.</td><td>Көріп, сұрақтарға жауап береді.</td><td>8 бет</td></tr>
+  <tr><td>Топтық жұмыс «Үшбұрыш адвокаттары»</td><td>10 мин</td><td>Сыныпты 3 топқа бөледі, әр топқа бір үшбұрыш береді.</td><td>Өз үшбұрышының қасиеттерін сызбамен дәлелдеп, 1 минут қорғайды.</td><td>3–5 бет</td></tr>
+  <tr><td>Бекіту: комикс-квиз</td><td>5 мин</td><td>Квизді экранда өткізеді, жауаптарды талқылайды.</td><td>Жауапты таңдап, түсіндіреді.</td><td>9 бет</td></tr>
+  <tr><td>Рефлексия «Бағдаршам»</td><td>5 мин</td><td>Жасыл — түсіндім, сары — сұрағым бар, қызыл — қиын болды.</td><td>Стикер жапсырып, бір сөйлем жазады.</td><td>10 бет</td></tr>
+  <tr><td>Үй тапсырмасы</td><td>3 мин</td><td>Тапсырманы түсіндіреді.</td><td>Жазып алады.</td><td></td></tr>
+ </tbody></table>
+ <p class="note">Барлығы: 45 минут.</p>
+
+ <h3>Бағалау критерийлері мен дескрипторлар</h3>
+ <table class="stack"><thead><tr><th>Критерий</th><th>Дескриптор</th></tr></thead><tbody>
+  <tr><td>Үшбұрыштарды жіктейді</td><td>Қабырғалары бойынша 3 түрін атайды; бұрыштары бойынша 3 түрін атайды.</td></tr>
+  <tr><td>Қасиеттерін біледі</td><td>Тең бүйірлі үшбұрыштың табанындағы бұрыштары тең екенін көрсетеді; тең қабырғалының бұрыштары 60° екенін түсіндіреді.</td></tr>
+  <tr><td>Тікбұрышты үшбұрыштың элементтерін ажыратады</td><td>Катеттер мен гипотенузаны сызбада белгілейді; сүйір бұрыштарының қосындысы 90° екенін қолданады.</td></tr>
+  <tr><td>Дәлелдей біледі</td><td>Топ алдында өз үшбұрышының кемінде 3 қасиетін сызбамен қорғайды.</td></tr>
+ </tbody></table>
+
+ <h3>Саралау</h3>
+ <ul>
+  <li><b>Қолдау қажет оқушыларға:</b> терминдер карточкасы (табан, бүйір қабырға, катет, гипотенуза) және дайын сызбалар.</li>
+  <li><b>Жылдам оқушыларға:</b> «Тең бүйірлі тікбұрышты үшбұрыштың бұрыштары неге 45° болады?» деген сұрақты дәлелдеу, периметрге есептер.</li>
+ </ul>
+
+ <h3>Үй тапсырмасы</h3>
+ <p>Өз комиксіңнің 3–4 кадрын сал (қағазда немесе Canva-да): «Доғалбұрышты үшбұрыш пен сүйірбұрышты үшбұрыштың кездесуі». Немесе үйден әр түрге бір заттың суретін тауып, түрін анықта.</p>
+
+ <h3>Осындай комиксті қалай жасауға болады</h3>
+ <ol class="steps">
+  <li><b>Сценарий — ChatGPT немесе Gemini.</b> Кейіпкерлер мен беттер санын беріп, диалогты жаздырыңыз, содан кейін математикалық фактілерді оқулықпен салыстырып тексеріңіз.
+   <div class="prompt"><button data-copy>Көшіру</button><span>7-сынып оқушыларына арналған 10 беттік комикс сценарийін қазақ тілінде жаз. Тақырыбы: «Үшбұрыштардың таласы». Кейіпкерлер: тең қабырғалы, тең бүйірлі және тікбұрышты үшбұрыштар, Транспортир ата. Әр кейіпкер өз қасиеттерін дәлелдеп таласады, соңында бәрінің бұрыштар қосындысы 180° екенін түсінеді. Әр бетке: көрініс сипаттамасы, сөз бұлттары (1–2 сөйлемнен), «Білесің бе?» дерегі.</span></div></li>
+  <li><b>Суреттер — ЖИ сурет генераторы.</b> Әр кейіпкерді бірдей стильде шығару үшін сипаттаманы әр сұраныста қайталаңыз.
+   <div class="prompt"><button data-copy>Көшіру</button><span>Cute cartoon character: a blue equilateral triangle with big expressive eyes, small arms and legs, wearing a tiny golden crown, proud pose, standing on squared notebook paper, bright comic book style, clean outlines, no text.</span></div></li>
+  <li><b>Беттерді құрастыру — Canva.</b> Тік пішімдегі бос беттерге суреттерді орналастырып, «Speech bubble» элементтерімен сөз бұлттарын қосыңыз. Барлық беттерге бір қаріп пен бір түстер жиынын қолданыңыз. PDF етіп жүктеп алыңыз.</li>
+  <li><b>Электрондық кітап — Heyzine.</b> PDF файлын жүктеп, беттері аударылатын кітап жасаңыз. Видеосы бар бетке YouTube сілтемесін интерактивті элемент ретінде қосыңыз. Дайын сілтемені оқушыларға жіберіңіз немесе QR-код етіп тақтаға іліңіз.</li>
+ </ol>
+ <p class="note">Бұл беттегі комикс те дайын: оны сабақта проектор арқылы ашып, беттерін көрсеткілермен аударуға болады.</p>
+</article>
+
+<script>
+{
+const D='#1f2937';
+const TY={
+ eq:{b:'M60 10 L14 90 L106 90Z',f:'#3b82f6',k:'#1e3a8a',fc:[60,60],aL:[26,70],aR:[94,70],lx:60,base:90,side:[[60,10,14,90],[60,10,106,90],[14,90,106,90]],acc:'<path d="M47 13 L49 -3 L55 6 L60 -7 L65 6 L71 -3 L73 13Z" fill="#facc15" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>'},
+ iso:{b:'M60 2 L28 92 L92 92Z',f:'#fb923c',k:'#9a3412',fc:[60,64],aL:[36,70],aR:[84,70],lx:60,base:92,side:[[60,2,28,92],[60,2,92,92]],acc:''},
+ rt:{b:'M20 8 L20 92 L102 92Z',f:'#22c55e',k:'#166534',fc:[42,68],aL:[20,62],aR:[74,62],lx:54,base:92,side:[],acc:'<rect x="20" y="80" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M7 13 Q20 -7 35 13Z" fill="#facc15" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>'},
+ pr:{b:'M8 92 A52 52 0 0 1 112 92Z',f:'#fde68a',k:'#a16207',fc:[60,68],aL:[10,82],aR:[110,82],lx:60,base:92,side:[],acc:''}
+};
+const AR={hip:[[0,0],[-12,10],[-2,20]],up:[[0,0],[-10,-14],[-14,-32]],wave:[[0,0],[-14,-4],[-22,-20]],point:[[0,0],[-16,-2],[-34,-8]],down:[[0,0],[-7,14],[-9,28]]};
+const ticks=t=>t.side.map(([x1,y1,x2,y2])=>{const mx=(x1+x2)/2,my=(y1+y2)/2,L=Math.hypot(x2-x1,y2-y1),px=-(y2-y1)/L*5,py=(x2-x1)/L*5;return `<path d="M${mx-px} ${my-py}L${mx+px} ${my+py}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`}).join('');
+const prTicks=()=>{let s='';for(let i=1;i<18;i++){const a=Math.PI*i/18,r1=i%3?47:43;s+=`<path d="M${60-52*Math.cos(a)} ${92-52*Math.sin(a)}L${60-r1*Math.cos(a)} ${92-r1*Math.sin(a)}" stroke="#a16207" stroke-width="1.6"/>`}return s+'<path d="M44 92 A16 16 0 0 1 76 92Z" fill="#fff" fill-opacity=".7" stroke="#a16207" stroke-width="1.6"/>'};
+function arm(p,ax,ay,s){const pts=AR[p]||AR.down,q=pts.map(([x,y])=>[ax+s*x,ay+y]),e=q[q.length-1];return `<path d="M${q.map(v=>v.join(' ')).join('L')}" fill="none" stroke="${D}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${e[0]}" cy="${e[1]}" r="4.5" fill="#fff" stroke="${D}" stroke-width="2"/>`}
+function face(k,t,m,l){
+ const [x,y]=t.fc,o=l==='l'?-2:l==='r'?2:0;let s='';
+ if(m==='happy'){s+=`<path d="M${x-14} ${y+1}Q${x-9} ${y-7} ${x-4} ${y+1}M${x+4} ${y+1}Q${x+9} ${y-7} ${x+14} ${y+1}" fill="none" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="${x-15}" cy="${y+8}" rx="4" ry="2.4" fill="#f43f5e" opacity=".45"/><ellipse cx="${x+15}" cy="${y+8}" rx="4" ry="2.4" fill="#f43f5e" opacity=".45"/>`}
+ else{for(const d of[-9,9])s+=`<ellipse cx="${x+d}" cy="${y}" rx="6" ry="7" fill="#fff" stroke="${D}" stroke-width="1.6"/><circle cx="${x+d+o}" cy="${y+1}" r="3" fill="${D}"/>`}
+ const br={angry:`M${x-15} ${y-12}L${x-4} ${y-7}M${x+15} ${y-12}L${x+4} ${y-7}`,surprised:`M${x-14} ${y-13}Q${x-9} ${y-18} ${x-4} ${y-13}M${x+4} ${y-13}Q${x+9} ${y-18} ${x+14} ${y-13}`,proud:`M${x-14} ${y-10}L${x-4} ${y-12}M${x+4} ${y-12}L${x+14} ${y-10}`}[m];
+ if(br)s+=`<path d="${br}" fill="none" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/>`;
+ if(k==='iso'||k==='pr')s+=`<g fill="none" stroke="${D}" stroke-width="1.8"><circle cx="${x-9}" cy="${y}" r="9"/><circle cx="${x+9}" cy="${y}" r="9"/></g>`;
+ if(k==='pr')s+=`<path d="M${x} ${y+10}Q${x-8} ${y+7} ${x-15} ${y+14}Q${x-7} ${y+16} ${x} ${y+12}Q${x+7} ${y+16} ${x+15} ${y+14}Q${x+8} ${y+7} ${x} ${y+10}Z" fill="#6b7280"/>`;
+ const mo={angry:`<ellipse cx="${x}" cy="${y+15}" rx="6" ry="5" fill="#7f1d1d"/>`,happy:`<path d="M${x-8} ${y+11}Q${x} ${y+23} ${x+8} ${y+11}Z" fill="#7f1d1d"/>`,surprised:`<circle cx="${x}" cy="${y+16}" r="4.2" fill="#7f1d1d"/>`,proud:`<path d="M${x-7} ${y+13}Q${x+1} ${y+18} ${x+8} ${y+10}" fill="none" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/>`}[m]||`<path d="M${x-7} ${y+12}Q${x} ${y+18} ${x+7} ${y+12}" fill="none" stroke="${D}" stroke-width="2.4" stroke-linecap="round"/>`;
+ return s+(k==='pr'&&m!=='surprised'&&m!=='angry'?'':mo);
+}
+function ch(k,x,y,sc,m,l,a,b){
+ const t=TY[k];if(!t)return'';const lx=t.lx,B=t.base;
+ return `<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="${lx}" cy="${B+33}" rx="40" ry="5" fill="#000" opacity=".16"/><path d="M${lx-12} ${B-2}L${lx-14} ${B+28}M${lx+12} ${B-2}L${lx+14} ${B+28}" stroke="${D}" stroke-width="4" stroke-linecap="round"/><ellipse cx="${lx-18}" cy="${B+30}" rx="8" ry="4" fill="${D}"/><ellipse cx="${lx+18}" cy="${B+30}" rx="8" ry="4" fill="${D}"/><path d="${t.b}" fill="${t.f}" stroke="${t.k}" stroke-width="3" stroke-linejoin="round"/>${k==='pr'?prTicks():ticks(t)}${t.acc}${face(k,t,m,l)}${arm(a,t.aL[0],t.aL[1],1)}${arm(b,t.aR[0],t.aR[1],-1)}</g>`;
+}
+document.querySelectorAll('[data-c]').forEach(g=>{const [k,x,y,s,m,l,a,b]=g.dataset.c.split(' ');g.innerHTML=ch(k,+x,+y,+s,m,l,a,b)});
+
+/* quiz */
+const QS=[
+ {q:'Бұрыштары: 60°, 60°, 60°. Мен кіммін?',o:['Тең қабырғалы','Тең бүйірлі','Тікбұрышты'],a:0,e:'Үш бұрышы да 60° болса, үш қабырғасы да тең.'},
+ {q:'Қабырғалары: 5 см, 5 см, 8 см. Мен кіммін?',o:['Тең қабырғалы','Тең бүйірлі','Тікбұрышты'],a:1,e:'Екі қабырғасы тең — бұл тең бүйірлі үшбұрыш, 8 см — табаны.'},
+ {q:'Қабырғалары: 6, 8, 10. Мен кіммін?',o:['Тең қабырғалы','Тең бүйірлі','Тікбұрышты'],a:2,e:'6² + 8² = 36 + 64 = 100 = 10², демек тікбұрышты.'},
+ {q:'Бұрыштары: 45°, 45°, 90°. Мен кіммін?',o:['Тең бүйірлі','Тікбұрышты','Екеуі де!'],a:2,e:'Бір бұрышы 90°, ал табандағы екі бұрышы тең — тең бүйірлі тікбұрышты үшбұрыш.'}
+];
+const qz=document.getElementById('quiz'),sc=document.getElementById('score');let pts=0;
+qz.innerHTML=QS.map((x,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><span class="fb" aria-live="polite"></span></div>`).join('');
+qz.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const box=bt.closest('.q'),x=QS[+box.dataset.i],j=+bt.dataset.j;if(box.dataset.done)return;box.dataset.done=1;
+ box.querySelectorAll('button').forEach(b=>{b.disabled=true;if(+b.dataset.j===x.a)b.classList.add('ok')});
+ if(j===x.a){pts++;box.querySelector('.fb').textContent='Дұрыс! '+x.e}else{bt.classList.add('no');box.querySelector('.fb').textContent='Қате. '+x.e}
+ sc.textContent=pts+' / '+QS.length;});
+
+/* video: embedded player when the file is opened on its own, YouTube link inside a viewer frame */
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+document.querySelectorAll('[data-video]').forEach(a=>{a.addEventListener('click',e=>{const m=a.href.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(framed||!m)return;e.preventDefault();a.innerHTML=`<iframe src="https://www.youtube.com/embed/${m[1]}?autoplay=1" title="Видеосабақ" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;a.removeAttribute('href')})});
+
+/* flipbook */
+const pages=[...document.querySelectorAll('.page')],N=pages.length,prev=document.getElementById('prev'),next=document.getElementById('next'),cnt=document.getElementById('cnt'),prog=document.getElementById('prog');let cur=0;
+pages.forEach((p,k)=>p.style.zIndex=N-k);
+function ui(){cnt.textContent=(cur+1)+' / '+N;prog.style.width=((cur+1)/N*100)+'%';prev.disabled=cur===0;next.disabled=cur===N-1;pages.forEach((p,k)=>{p.inert=k!==cur})}
+function go(n){n=Math.max(0,Math.min(N-1,n));if(n===cur)return;pages.forEach((p,k)=>p.classList.toggle('turned',k<n));cur=n;ui()}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const bk=document.getElementById('book');let sx=0,sy=0,down=false;
+bk.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;down=true});
+bk.addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)go(cur+(dx<0?1:-1))});
+ui();
+
+/* copy prompts */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Көшірілді ✓'}catch(e){b.textContent='Қолмен көшіріңіз'}setTimeout(()=>b.textContent='Көшіру',1800)}));
+}
+</script>
+</body>
+</html>
